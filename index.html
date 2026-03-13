@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Application</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#0f1f5c,#2d3fa3);
+    color:white;
+    text-align:center;
+}
+
+.container{
+    width:60%;
+    margin:auto;
+    margin-top:50px;
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+}
+
+button{
+    display:block;
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#4c6ef5;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#364fc7;
+}
+
+#nextBtn{
+    background:#2b8a3e;
+}
+
+.correct{
+    background:#37b24d !important;
+}
+
+.wrong{
+    background:#f03e3e !important;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Quiz Application</h1>
+
+<div class="container">
+
+<h2 id="question">Question</h2>
+
+<div id="answer-buttons"></div>
+
+<button id="nextBtn">Next Question</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+const questions = [
+{
+question: "1. What does HTML stand for?",
+answers:[
+{text:"Hyper Text Markup Language", correct:true},
+{text:"High Text Machine Language", correct:false},
+{text:"Hyper Tool Multi Language", correct:false},
+{text:"Home Tool Markup Language", correct:false}
+]
+},
+
+{
+question: "2. What language is used for styling web pages?",
+answers:[
+{text:"HTML", correct:false},
+{text:"CSS", correct:true},
+{text:"Java", correct:false},
+{text:"Python", correct:false}
+]
+},
+
+{
+question: "3. Which language is used for web programming?",
+answers:[
+{text:"JavaScript", correct:true},
+{text:"C++", correct:false},
+{text:"PHP", correct:false},
+{text:"Java", correct:false}
+]
+},
+
+{
+question: "4. What does CPU stand for?",
+answers:[
+{text:"Central Processing Unit", correct:true},
+{text:"Computer Personal Unit", correct:false},
+{text:"Central Power Unit", correct:false},
+{text:"Control Processing Unit", correct:false}
+]
+},
+
+{
+question: "5. What is the brain of the computer?",
+answers:[
+{text:"RAM", correct:false},
+{text:"Hard Drive", correct:false},
+{text:"CPU", correct:true},
+{text:"Keyboard", correct:false}
+]
+},
+
+{
+question: "6. Which device is used to input text?",
+answers:[
+{text:"Monitor", correct:false},
+{text:"Keyboard", correct:true},
+{text:"Speaker", correct:false},
+{text:"Printer", correct:false}
+]
+},
+
+{
+question: "7. What does ICT mean?",
+answers:[
+{text:"Information Communication Technology", correct:true},
+{text:"Internet Communication Tool", correct:false},
+{text:"Information Computer Tool", correct:false},
+{text:"Integrated Communication Technology", correct:false}
+]
+},
+
+{
+question: "8. Which is an output device?",
+answers:[
+{text:"Mouse", correct:false},
+{text:"Keyboard", correct:false},
+{text:"Monitor", correct:true},
+{text:"Scanner", correct:false}
+]
+},
+
+{
+question: "9. What symbol is used for ID in CSS?",
+answers:[
+{text:"#", correct:true},
+{text:".", correct:false},
+{text:"*", correct:false},
+{text:"@", correct:false}
+]
+},
+
+{
+question: "10. What does RAM stand for?",
+answers:[
+{text:"Random Access Memory", correct:true},
+{text:"Read Access Memory", correct:false},
+{text:"Run Access Memory", correct:false},
+{text:"Real Access Memory", correct:false}
+]
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionElement = document.getElementById("question");
+const answerButtons = document.getElementById("answer-buttons");
+const nextButton = document.getElementById("nextBtn");
+const result = document.getElementById("result");
+
+function startQuiz(){
+currentQuestion = 0;
+score = 0;
+showQuestion();
+}
+
+function showQuestion(){
+
+resetState();
+
+let q = questions[currentQuestion];
+questionElement.innerText = q.question;
+
+q.answers.forEach(answer => {
+
+const button = document.createElement("button");
+button.innerText = answer.text;
+button.classList.add("btn");
+
+if(answer.correct){
+button.dataset.correct = answer.correct;
+}
+
+button.addEventListener("click", selectAnswer);
+
+answerButtons.appendChild(button);
+
+});
+}
+
+function resetState(){
+nextButton.style.display = "none";
+while(answerButtons.firstChild){
+answerButtons.removeChild(answerButtons.firstChild);
+}
+}
+
+function selectAnswer(e){
+
+const selectedBtn = e.target;
+const correct = selectedBtn.dataset.correct === "true";
+
+if(correct){
+selectedBtn.classList.add("correct");
+score++;
+}
+else{
+selectedBtn.classList.add("wrong");
+}
+
+Array.from(answerButtons.children).forEach(button=>{
+if(button.dataset.correct==="true"){
+button.classList.add("correct");
+}
+button.disabled = true;
+});
+
+nextButton.style.display = "block";
+}
+
+nextButton.addEventListener("click", ()=>{
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+showQuestion();
+}
+else{
+showResult();
+}
+
+});
+
+function showResult(){
+
+resetState();
+
+questionElement.innerText = "Quiz Finished!";
+result.innerText = "Your Score: " + score + " / " + questions.length;
+
+nextButton.innerText = "Restart";
+nextButton.style.display = "block";
+
+nextButton.onclick = startQuiz;
+
+}
+
+startQuiz();
+
+</script>
+
+</body>
+</html>
+
